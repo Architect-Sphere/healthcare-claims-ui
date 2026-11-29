@@ -1,0 +1,62 @@
+<div class="dashboard">
+
+  <h1>Healthcare Claims Dashboard</h1>
+
+  <p>Monitor and manage healthcare insurance claims.</p>
+
+  <div class="statistics">
+
+    <div class="stat-card">
+      <h3>Total Claims</h3>
+      <h2>{{ totalClaims }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Pending Claims</h3>
+      <h2>{{ pendingClaims }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <h3>Approved Claims</h3>
+      <h2>{{ approvedClaims }}</h2>
+    </div>
+
+  </div>
+
+  <h2>Recent Claims</h2>
+
+  <div *ngIf="loading">Loading claims...</div>
+
+  <table *ngIf="!loading">
+
+    <thead>
+      <tr>
+        <th>Claim Number</th>
+        <th>Member ID</th>
+        <th>Provider ID</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let claim of claims">
+
+        <td>{{ claim.claimNumber }}</td>
+
+        <td>{{ claim.memberId }}</td>
+
+        <td>{{ claim.providerId }}</td>
+
+        <td>{{ claim.claimAmount | currency:'INR' }}</td>
+
+        <td>{{ claim.status }}</td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>

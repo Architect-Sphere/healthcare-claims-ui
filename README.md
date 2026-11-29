@@ -1,59 +1,84 @@
-# HealthcareClaimsUi
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.31.
+# Healthcare Claims Platform
 
-## Development server
+An enterprise-style healthcare insurance claims management platform.
 
-To start a local development server, run:
+## Technology Stack
 
-```bash
-ng serve
-```
+- .NET 10
+- Angular 21
+- SQL Server 2022
+- Apache Kafka
+- Redis
+- Docker
+- GitHub Actions
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Architecture
 
-## Code scaffolding
+The application follows a layered architecture:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Domain
+- Application
+- Infrastructure
+- API
+- Background Worker
 
-```bash
-ng generate component component-name
-```
+## Features
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Claims submission
+- Claims management
+- Claims review
+- Claims approval and rejection
+- Audit logging
+- Asynchronous event processing
+- Redis caching
+- REST API
 
-```bash
-ng generate --help
-```
+## Prerequisites
 
-## Building
+- .NET 10 SDK
+- Node.js 22
+- Angular CLI 21
+- Docker Desktop
+- Git
 
-To build the project run:
+## Local Setup
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Start infrastructure
 
 ```bash
-ng e2e
+cd infrastructure
+docker compose up -d
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Run backend
 
-## Additional Resources
+```bash
+cd backend
+dotnet restore
+dotnet build
+dotnet run --project src/HealthcareClaims.API
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Run frontend
+
+```bash
+cd frontend/healthcare-claims-ui
+npm install
+npm start
+```
+
+## Local URLs
+
+- Angular: http://localhost:4200
+- Backend: Check ASP.NET Core launch settings
+- Swagger: /swagger
+
+## Repository
+
+https://github.com/Architect-Sphere/healthcare-claims-platform
+
+## Disclaimer
+
+This is an educational reference implementation.
+It is not certified for production healthcare data processing.
