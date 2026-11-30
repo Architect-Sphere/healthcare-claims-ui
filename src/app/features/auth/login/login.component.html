@@ -1,0 +1,41 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h1>Healthcare Claims</h1>
+
+    <p>Sign in to your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+      <label>Username</label>
+
+      <input
+        type="text"
+        formControlName="username"
+        placeholder="Enter username"
+      />
+
+      <label>Password</label>
+
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Enter password"
+      />
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      <button
+        type="submit"
+        [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Login' }}
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

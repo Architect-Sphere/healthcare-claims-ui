@@ -10,13 +10,13 @@ export class ClaimService {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:5152/api/Claims';
+  private apiUrl = 'http://localhost:5152/api';
 
   getClaims(): Observable<Claim[]> {
-    return this.http.get<Claim[]>(this.apiUrl);
+    return this.http.get<Claim[]>(`${this.apiUrl}/Claims`);
   }
 
   createClaim(request: CreateClaimRequest): Observable<Claim> {
-    return this.http.post<Claim>(this.apiUrl, request);
+    return this.http.post<Claim>(`${this.apiUrl}/Claims`, request);
   }
 }
